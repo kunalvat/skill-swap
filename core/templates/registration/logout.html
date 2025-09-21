@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logged Out | SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>👋 You’ve Logged Out</h1>
+        <p>Thanks for visiting SkillSwap. Come back soon to share and learn more skills!</p>
+    </header>
+
+    <main>
+        <p>You’ve been successfully logged out.</p>
+        <a href="{% url 'login' %}" class="button">Log Back In</a>
+        <a href="{% url 'home' %}" class="button">Return to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SkillSwap. Built with ❤️ by VATS.</p>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

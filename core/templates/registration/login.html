@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>🔐 Login to SkillSwap</h1>
+        <p>Access your profile, matches, and skill-sharing dashboard.</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'signup' %}">Create Account</a> |
+        <a href="{% url 'home' %}">Home</a>
+    </nav>
+
+    <main>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Login</button>
+        </form>
+
+        {% if form.errors %}
+            <div class="error">
+                <p>⚠️ Invalid credentials. Please try again.</p>
+            </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SkillSwap. Built with ❤️ by VATS.</p>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

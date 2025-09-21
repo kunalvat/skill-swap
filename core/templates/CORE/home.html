@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKILL SWAP | HOME </title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% load static %}
+    
+
+
+</head>
+
+<body>
+    <header>
+        <h1>👋 Welcome to SkillSwap</h1>
+        <p>Connect with people who want to learn what you know — and teach you what they know!</p>
+    </header>
+    <img src="{% static 'images/offer_skill_banner.jpg' %}" alt="Offer Your Skill Banner" style="width:100%; border-radius:8px; margin-bottom:20px;">
+
+
+    <nav>
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">Update Your Profile</a> |
+            <a href="{% url 'match' %}">Find Matches</a> |
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a> |
+            <a href="{% url 'signup' %}">Sign Up</a>
+        {% endif %}
+    </nav>
+
+    <main>
+        <section>
+            <h2>✨ How It Works</h2>
+            <ul>
+                <li>Create your profile with skills you offer and want to learn</li>
+                <li>Get matched with users who complement your interests</li>
+                <li>Start swapping skills and growing together</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🚀 Ready to begin?</h2>
+            <a href="{% url 'profile' %}" class="button">Create Your Profile</a>
+        </section>
+    </main>
+
+    <footer>
+
+        <p>&copy; 2025 SkillSwap. Built with ❤️ by Kunal Vats</p>
+
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+
+    
+</body>
+</html>
